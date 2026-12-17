@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10121b">
+<title>Pawnet — furry social</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+:root{--bg:#10121b;--panel:#191c29;--panel2:#222638;--text:#f7f7fb;--muted:#a3a8bd;--pink:#ff62b0;--violet:#9c7bff;--cyan:#59d9e8;--line:#30354a;--green:#73e0a1}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}body{padding-bottom:82px}button,input,textarea,select{font:inherit}button{cursor:pointer;border:0;color:inherit}.app{max-width:760px;margin:auto;min-height:100vh;background:var(--bg);position:relative}.top{height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;position:sticky;top:0;z-index:500;background:#10121beF;backdrop-filter:blur(16px);border-bottom:1px solid #ffffff0d}.brand{font-weight:900;font-size:25px;letter-spacing:-1px}.brand span{color:var(--pink)}.top-actions{display:flex;gap:9px}.round{width:39px;height:39px;border-radius:50%;background:var(--panel2);font-size:17px}.page{display:none;padding:16px}.page.active{display:block}.page-title{font-size:24px;font-weight:850;margin:3px 0 15px}.sub{color:var(--muted);font-size:13px}.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:15px;margin-bottom:13px}.row{display:flex;align-items:center;gap:11px}.between{justify-content:space-between}.pill{background:#ffffff12;border:1px solid #ffffff13;border-radius:999px;padding:7px 11px;font-size:12px;color:#e8e8f2}.primary{background:linear-gradient(120deg,var(--pink),#a477ff);padding:11px 15px;border-radius:13px;font-weight:750}.soft{background:var(--panel2);padding:10px 13px;border-radius:12px}.avatar{width:48px;height:48px;display:grid;place-items:center;border-radius:50%;font-size:26px;background:linear-gradient(135deg,#3b315b,#242a43);border:2px solid #ffffff33;flex:none}.avatar.big{width:64px;height:64px;font-size:35px}.muted{color:var(--muted)}.section-head{display:flex;align-items:center;justify-content:space-between;margin:19px 2px 10px;font-weight:800}.friend-list{display:flex;gap:12px;overflow:auto;padding:5px 0 12px}.friend{min-width:76px;text-align:center;font-size:12px}.friend .avatar{margin:auto auto 6px}.map-wrap{height:min(64vh,560px);min-height:390px;position:relative;border-radius:22px;overflow:hidden;border:1px solid #ffffff20;background:#202638}.map-wrap #map{height:100%;width:100%;background:#202638}.map-top{position:absolute;z-index:400;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;pointer-events:none}.map-top>*{pointer-events:auto}.map-chip{background:#171a27eF;border:1px solid #ffffff20;border-radius:14px;padding:9px 12px;font-size:12px;box-shadow:0 5px 20px #0005}.map-bottom{position:absolute;z-index:400;bottom:12px;left:12px;right:12px;display:flex;gap:8px;overflow:auto}.map-bottom button{white-space:nowrap;background:#171a27ed;border:1px solid #ffffff20;border-radius:14px;padding:9px 12px;font-size:12px}.map-tools{display:flex;gap:8px;margin:12px 0}.map-tools button{flex:1}.leaflet-control-attribution{font-size:9px!important}.paw-marker{background:transparent;border:0}.marker-shell{position:relative;width:58px;height:72px;display:flex;align-items:flex-start;justify-content:center}.marker-avatar{width:49px;height:49px;border-radius:50%;display:grid;place-items:center;font-size:27px;background:#282c40;border:3px solid var(--glow);box-shadow:0 0 0 4px #171a27,0 0 22px var(--glow);position:relative;z-index:2}.marker-name{position:absolute;top:52px;white-space:nowrap;background:#171a27ed;border:1px solid #ffffff22;border-radius:9px;padding:3px 7px;font-size:10px;font-weight:800;color:#fff}.trail-dot{width:9px;height:9px;border-radius:50%;display:inline-block;margin:0 2px;box-shadow:0 0 9px currentColor}.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#191c29;color:#fff}.leaflet-popup-content{margin:12px;font-family:inherit}.popup-btn{background:#a477ff;color:#fff;padding:7px 10px;border-radius:9px;margin-top:8px}.status-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.status-option{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:left}.status-option.selected{border-color:var(--pink);background:#ff62b01c}.field{width:100%;background:#111420;color:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;outline:none;margin:6px 0 10px}.nav{position:fixed;z-index:1000;bottom:0;left:50%;transform:translateX(-50%);width:min(760px,100%);height:73px;padding:8px 7px calc(8px + env(safe-area-inset-bottom));display:flex;justify-content:space-around;background:#171a27f5;border-top:1px solid #ffffff17;backdrop-filter:blur(18px)}.nav button{background:transparent;color:#9298ad;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;min-width:48px}.nav button b{font-size:21px;font-weight:500}.nav button.active{color:var(--pink)}.post{line-height:1.45}.post-media{height:180px;border-radius:15px;background:linear-gradient(135deg,#49365e,#202e49);display:grid;place-items:center;font-size:60px;margin:10px 0}.tag{color:#ff8dc5;font-size:12px}.event{display:flex;gap:12px}.event-date{width:54px;height:60px;border-radius:13px;background:#332643;display:grid;place-items:center;text-align:center;color:#ff9ccc;font-weight:900}.event-date small{display:block;font-size:10px}.video-card{height:300px;border-radius:18px;background:linear-gradient(145deg,#29213e,#172e3b);display:grid;place-items:center;font-size:70px;position:relative;margin-bottom:12px}.video-card span{position:absolute;bottom:14px;left:14px;font-size:13px;background:#0007;padding:7px 10px;border-radius:10px}.artist{display:flex;align-items:center;gap:12px}.toast{position:fixed;z-index:2000;bottom:90px;left:50%;transform:translateX(-50%);background:#30354a;padding:11px 16px;border-radius:12px;display:none;box-shadow:0 8px 25px #0008}.empty{padding:25px;text-align:center;color:var(--muted)}@media(min-width:650px){body{padding-bottom:0}.nav{bottom:14px;border:1px solid #ffffff20;border-radius:20px;width:min(720px,calc(100% - 24px));height:68px}.page{padding:22px}.map-wrap{height:560px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top"><div class="brand">paw<span>net</span> 🐾</div><div class="top-actions"><button class="round" onclick="notify('Уведомления пока демонстрационные')">♧</button><button class="round" onclick="showPage('profile')">🐺</button></div></header>
+
+<main>
+<section class="page active" id="homePage">
+  <div class="row between"><div><div class="page-title">Привет, путешественник! 🐾</div><div class="sub">Твоя furry-вселенная начинается здесь</div></div><span class="pill">● онлайн</span></div>
+  <div class="section-head">Друзья рядом <button class="soft" onclick="showPage('map')">Открыть карту →</button></div>
+  <div class="friend-list" id="homeFriends"></div>
+  <div class="section-head">Лента сообщества <span class="muted">Для тебя</span></div>
+  <article class="card post"><div class="row"><div class="avatar">🦊</div><div><b>Foxie</b><div class="sub">Художник · 12 минут назад</div></div><span class="spacer"></span><span class="pill">♡</span></div><div class="post-media">🌌🐾</div><b>Ночной арт-прогулка!</b><p>Сегодня рисовал город в неоновых цветах. Покажите свои ночные арты! <span class="tag">#furryart #pawnet</span></p><div class="row"><button class="soft" onclick="like(this)">♡ Нравится</button><button class="soft" onclick="notify('Комментарии скоро появятся')">◯ Комментировать</button></div></article>
+  <article class="card post"><div class="row"><div class="avatar">🐉</div><div><b>Dragon</b><div class="sub">Участник · 1 час назад</div></div></div><p>Кто собирается на ближайший furry meetup? 🐾</p><div class="row"><button class="soft" onclick="like(this)">♡ Нравится</button><button class="soft" onclick="showPage('events')">Посмотреть встречи</button></div></article>
+</section>
+
+<section class="page" id="mapPage">
+  <div class="row between"><div><div class="page-title">Карта друзей</div><div class="sub">Будь ближе к своей стае</div></div><span class="pill">🐾 Paw map</span></div>
+  <div class="map-wrap"><div id="map"></div>
+    <div class="map-top"><div class="map-chip" id="mapPlace">📍 Live GPS · Pawnet</div><button class="map-chip" onclick="centerMap()">◎ Моя карта</button></div>
+    <div class="map-bottom"><button onclick="toggleTrails()">🐾 Следы: <b id="trailLabel">Вкл.</b></button><button onclick="notify('Здесь появятся места встреч')">📍 Места</button><button id="gpsBtn" onclick="toggleLiveGPS()">＋ Поделиться GPS</button></div>
+  </div>
+  <div class="map-tools"><button class="soft" onclick="toggleTrails()">🐾 Хвосты движения</button><button class="soft" onclick="notify('GPS работает по HTTPS при открытой странице')">🔒 Приватность</button></div>
+  <div class="section-head">Твоя стая <span class="sub">демо-друзья</span></div><div class="friend-list" id="mapFriends"></div>
+  <div class="card"><div class="row between"><b>💞 Отношения</b><span class="pill">На карте</span></div><p class="sub">Выбери друга, чтобы увидеть статус и время вместе.</p><div id="relationshipInfo" class="muted">Нажми на аватар друга на карте или в списке.</div></div>
+  <div class="card"><b>Мой статус</b><div class="status-grid" id="mapStatuses"></div></div>
+</section>
+
+<section class="page" id="videosPage"><div class="page-title">Видео и шортсы</div><div class="sub">Короткие моменты furry-жизни</div><div class="video-card" onclick="notify('Загрузка видео будет доступна после подключения сервера')">▶️<span>Foxie · Новое видео</span></div><div class="video-card" onclick="notify('Видео пока демонстрационное')">🐺<span>Wolfie · Прогулка со стаей</span></div><button class="primary" onclick="notify('Загрузка видео появится в полной версии')">＋ Добавить видео</button></section>
+
+<section class="page" id="artPage"><div class="page-title">Арты и художники</div><div class="card artist"><div class="avatar">🦊</div><div><b>Foxie</b><div class="sub">Цифровой художник · furry art</div></div><button class="soft" onclick="notify('Профиль художника')">Профиль</button></div><div class="card"><div class="post-media">🎨🦊</div><b>Галерея сообщества</b><p class="sub">Работы художников, скетчи и персонажи.</p><button class="soft" onclick="notify('Добавление арта скоро появится')">＋ Опубликовать арт</button></div><div class="card"><b>Избранное</b><p class="sub">Сохраняй любимые арты и публикации.</p><button class="soft" onclick="notify('Пока нет сохранённых работ')">♡ Открыть избранное</button></div></section>
+
+<section class="page" id="groupsPage"><div class="page-title">Группы</div><div class="card row"><div class="avatar">🐾</div><div style="flex:1"><b>Furry Friends</b><div class="sub">Общение и знакомства · 128 участников</div></div><button class="soft" onclick="notify('Ты открыл демо-группу')">Открыть</button></div><div class="card row"><div class="avatar">🎨</div><div style="flex:1"><b>Furry Artists</b><div class="sub">Рисование и творчество · 86 участников</div></div><button class="soft" onclick="notify('Ты открыл демо-группу')">Открыть</button></div><button class="primary" onclick="notify('Создание групп появится после подключения сервера')">＋ Создать группу</button></section>
+
+<section class="page" id="eventsPage"><div class="page-title">Мировые furry-встречи</div><div class="sub">Ивенты, конвенты и встречи сообщества</div><div class="card event"><div class="event-date">18<small>ЯНВ</small></div><div style="flex:1"><b>Furry meetup Helsinki</b><div class="sub">Helsinki, Finland · встреча сообщества</div><p class="sub">Знакомства, прогулка и фотографии.</p><button class="soft" onclick="notify('Ты отметил интерес к встрече')">Я пойду</button></div></div><div class="card event"><div class="event-date">07<small>ФЕВ</small></div><div style="flex:1"><b>Winter Furry Gathering</b><div class="sub">Европа · международное событие</div><p class="sub">Зимняя встреча furry-фандома.</p><button class="soft" onclick="notify('Ты отметил интерес к событию')">Я пойду</button></div></div><div class="card"><b>Организаторам</b><p class="sub">Добавляйте встречи и события своего города.</p><button class="primary" onclick="notify('Форма организатора появится в серверной версии')">＋ Создать ивент</button></div></section>
+
+<section class="page" id="profilePage"><div class="page-title">Мой профиль</div><div class="card" style="text-align:center"><div class="avatar big" style="margin:auto">🐺</div><h2 id="profileName">My Paw</h2><div class="sub">Furry · исследую мир вместе со стаей</div><button class="soft" onclick="editName()">✎ Изменить имя</button></div><div class="card"><b>Обо мне</b><textarea class="field" rows="3" placeholder="Расскажи о себе..."></textarea><b>Ориентация</b><select class="field"><option>Не указана</option><option>Гетеро</option><option>Гей</option><option>Лесбиянка</option><option>Би</option><option>Пан</option><option>Асексуальность</option><option>Демисексуальность</option><option>Квир</option><option>Другое</option><option>Не хочу указывать</option></select><b>Статус отношений</b><select class="field" id="myRelation"><option>Свободен</option><option>Знакомлюсь</option><option>Встречаюсь</option><option>Влюблён</option><option>Помолвлен</option><option>Живу вместе</option><option>В браке</option></select><button class="primary" onclick="notify('Профиль сохранён локально в демо')">Сохранить профиль</button></div><div class="card"><b>Настройки приватности</b><p class="sub">Управляй тем, кто может видеть твою геопозицию.</p><label><input type="checkbox" checked> Показывать меня друзьям (демо)</label><p class="sub">Включи GPS на карте, чтобы передавать координаты в реальном времени.</p></div></section>
+</main>
+
+<nav class="nav">
+<button class="active" data-page="home"><b>⌂</b>Лента</button>
+<button data-page="map"><b>⌖</b>Карта</button>
+<button data-page="videos"><b>▷</b>Видео</button>
+<button data-page="art"><b>✧</b>Арты</button>
+<button data-page="groups"><b>♧</b>Группы</button>
+<button data-page="events"><b>♢</b>Ивенты</button>
+<button data-page="profile"><b>◉</b>Профиль</button>
+</nav>
+<div class="toast" id="toast"></div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const friends=[
+ {id:'foxie',name:'Foxie',emoji:'🦊',lat:60.1699,lng:24.9384,color:'#ff69ad',status:'Гуляет',relation:'Встречаемся',since:Date.now()-1000*60*60*24*38},
+ {id:'mochi',name:'Mochi',emoji:'🐰',lat:60.1740,lng:24.9450,color:'#8bdbff',status:'Дома',relation:'Свободен'},
+ {id:'dragon',name:'Dragon',emoji:'🐉',lat:60.1648,lng:24.9290,color:'#b48aff',status:'На встрече',relation:'Знакомлюсь'},
+ {id:'wolfie',name:'Wolfie',emoji:'🐺',lat:60.1810,lng:24.9250,color:'#83e4a5',status:'В пути',relation:'Влюблён'}
+];
+const statuses=['🐾 Гуляю','🏠 Дома','🚗 В пути','🎉 На встрече','🎨 Творю','💤 Сплю'];
+let map=null,markers={},trailLayers={},trailsOn=true,activeStatus='🐾 Гуляю',selectedFriend=null,myLastCoords=null;
+function notify(msg){const t=document.getElementById('toast');t.textContent=msg;t.style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.style.display='none',2600)}
+function showPage(name){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(name+'Page').classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===name));if(name==='map'){setTimeout(()=>{if(map)map.invalidateSize();else initMap()},120)}}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+function friendCard(f){return `<div class="friend" onclick="selectFriend('${f.id}')"><div class="avatar" style="border-color:${f.color}">${f.emoji}</div><b>${f.name}</b><div class="sub">${f.status}</div></div>`}
+function renderFriends(){document.getElementById('homeFriends').innerHTML=friends.map(friendCard).join('');document.getElementById('mapFriends').innerHTML=friends.map(friendCard).join('')}
+function markerIcon(f){return L.divIcon({className:'paw-marker',html:`<div class="marker-shell" style="--glow:${f.color}"><div class="marker-avatar">${f.emoji}</div><div class="marker-name">${f.name}</div></div>`,iconSize:[58,72],iconAnchor:[29,29]})}
+function initMap(){if(!window.L){notify('Не удалось загрузить карту. Проверь интернет.');return}if(map)return;map=L.map('map',{zoomControl:false}).setView([60.1699,24.9384],13);L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{attribution:'&copy; OpenStreetMap &copy; CARTO',subdomains:'abcd',maxZoom:20}).addTo(map);L.control.zoom({position:'bottomright'}).addTo(map);
+friends.forEach(f=>{markers[f.id]=L.marker([f.lat,f.lng],{icon:markerIcon(f)}).addTo(map).bindPopup(`<b>${f.emoji} ${f.name}</b><br>${f.status}<br><button class="popup-btn" onclick="selectFriend('${f.id}')">Профиль и отношения</button>`);trailLayers[f.id]=L.layerGroup().addTo(map);drawTrail(f)});renderFriends();renderStatuses()}
+function drawTrail(f){const layer=trailLayers[f.id];layer.clearLayers();if(!trailsOn)return;for(let i=8;i>=1;i--){let lat=f.lat+(Math.sin(i*1.7+f.lat)*0.0007*i),lng=f.lng+(Math.cos(i*1.3+f.lng)*0.0008*i);L.circleMarker([lat,lng],{radius:Math.max(2,7-i*.55),color:f.color,fillColor:f.color,fillOpacity:.75-i*.055,weight:0}).addTo(layer)}}
+function toggleTrails(){trailsOn=!trailsOn;document.getElementById('trailLabel').textContent=trailsOn?'Вкл.':'Выкл.';friends.forEach(drawTrail)}
+function centerMap(){if(!map)return;if(myLastCoords){map.setView([myLastCoords.lat,myLastCoords.lng],15);notify('Показана твоя текущая позиция')}else{map.setView([60.1699,24.9384],13);notify('Показана область карты')}}
+function selectFriend(id){const f=friends.find(x=>x.id===id);if(!f)return;selectedFriend=id;if(map){map.setView([f.lat,f.lng],15);markers[id]?.openPopup()}let rel=f.relation||'Не указан';let timer='';if(f.since){let days=Math.floor((Date.now()-f.since)/86400000);timer=`<br><b>⏱ Вместе уже ${days} дней</b>`}document.getElementById('relationshipInfo').innerHTML=`<div class="row"><div class="avatar" style="border-color:${f.color}">${f.emoji}</div><div><b>${f.name}</b><div class="sub">${f.status}</div></div></div><p>Статус отношений: <b>${rel}</b>${timer}</p><button class="soft" onclick="changeRelation('${id}')">Изменить статус отношений</button>`}
+function changeRelation(id){const f=friends.find(x=>x.id===id);const val=prompt('Новый статус: Свободен, Знакомлюсь, Встречаемся, Влюблён, Помолвлены, Живём вместе, В браке',f.relation||'Свободен');if(val){f.relation=val;selectFriend(id)}}
+function renderStatuses(){document.getElementById('mapStatuses').innerHTML=statuses.map(s=>`<button class="status-option ${s===activeStatus?'selected':''}" onclick="setStatus('${s}')">${s}</button>`).join('')}
+function setStatus(s){activeStatus=s;renderStatuses();notify('Твой статус: '+s);if(typeof window.syncMyStatus==='function')window.syncMyStatus(s)}
+function like(btn){btn.textContent=btn.textContent.includes('♥')?'♡ Нравится':'♥ Нравится'}
+function editName(){let n=prompt('Как тебя называть?',document.getElementById('profileName').textContent);if(n)document.getElementById('profileName').textContent=n}
+renderFriends();renderStatuses();
+</script>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
+import { getDatabase, ref, set, update, onValue, remove } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAtYgyPq_lSfHp9RCrF_sCuhCVYDZuo5PA",
+  authDomain: "pawnet-live.firebaseapp.com",
+  databaseURL: "https://pawnet-live-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "pawnet-live",
+  storageBucket: "pawnet-live.firebasestorage.app",
+  messagingSenderId: "295359338920",
+  appId: "1:295359338920:web:778669fa81551c7fc9e59d",
+  measurementId: "G-TJELM296QB"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+
+let myId = localStorage.getItem("pawnet_user_id");
+if (!myId) {
+  myId = "paw_" + Math.random().toString(36).substring(2, 9);
+  localStorage.setItem("pawnet_user_id", myId);
+}
+
+let watchId = null;
+const liveMarkers = {};
+const liveTrails = {};
+
+function updateGpsButton(active) {
+  const btn = document.getElementById("gpsBtn");
+  if (!btn) return;
+  btn.textContent = active ? "⏹ Остановить GPS" : "＋ Поделиться GPS";
+}
+
+window.syncMyStatus = function (statusText) {
+  if (watchId !== null) {
+    update(ref(db, "liveUsers/" + myId), { status: statusText, updatedAt: Date.now() }).catch(() => {});
+  }
+};
+
+window.startLiveGPS = function () {
+  if (!navigator.geolocation) {
+    notify("GPS не поддерживается этим браузером");
+    return;
+  }
+  if (watchId !== null) {
+    notify("Живой GPS уже включён");
+    return;
+  }
+
+  notify("Запрашиваю доступ к GPS...");
+
+  watchId = navigator.geolocation.watchPosition(
+    (pos) => {
+      const lat = pos.coords.latitude;
+      const lng = pos.coords.longitude;
+      myLastCoords = { lat, lng };
+      const myName = document.getElementById("profileName")?.textContent || "My Paw";
+
+      updateGpsButton(true);
+      if (map && !myLastCoords._centeredOnce) {
+        myLastCoords._centeredOnce = true;
+        map.setView([lat, lng], 15);
+      }
+
+      set(ref(db, "liveUsers/" + myId), {
+        name: myName,
+        lat,
+        lng,
+        emoji: "🐺",
+        color: "#ff62b0",
+        status: activeStatus || "🐾 Гуляю",
+        updatedAt: Date.now()
+      }).catch((err) => {
+        notify("Ошибка записи в базу: " + err.message);
+      });
+    },
+    (err) => {
+      updateGpsButton(false);
+      watchId = null;
+      notify("Разреши геолокацию в браузере и на телефоне");
+      console.warn(err);
+    },
+    { enableHighAccuracy: true, maximumAge: 2000, timeout: 10000 }
+  );
+};
+
+window.stopLiveGPS = function () {
+  if (watchId !== null) {
+    navigator.geolocation.clearWatch(watchId);
+    watchId = null;
+  }
+  updateGpsButton(false);
+  remove(ref(db, "liveUsers/" + myId)).catch(() => {});
+  notify("Передача GPS остановлена");
+};
+
+window.toggleLiveGPS = function () {
+  if (watchId !== null) window.stopLiveGPS();
+  else window.startLiveGPS();
+};
+
+onValue(ref(db, "liveUsers"), (snapshot) => {
+  const users = snapshot.val() || {};
+  if (!map) return;
+
+  const activeIds = new Set(Object.keys(users));
+
+  Object.keys(liveMarkers).forEach((id) => {
+    if (!activeIds.has(id)) {
+      map.removeLayer(liveMarkers[id]);
+      delete liveMarkers[id];
+      if (liveTrails[id]) {
+        map.removeLayer(liveTrails[id]);
+        delete liveTrails[id];
+      }
+    }
+  });
+
+  Object.entries(users).forEach(([id, u]) => {
+    if (!u || typeof u.lat !== "number" || typeof u.lng !== "number") return;
+
+    if (Date.now() - (u.updatedAt || 0) > 5 * 60 * 1000) {
+      if (liveMarkers[id]) {
+        map.removeLayer(liveMarkers[id]);
+        delete liveMarkers[id];
+      }
+      return;
+    }
+
+    if (liveMarkers[id]) {
+      liveMarkers[id].setLatLng([u.lat, u.lng]);
+      liveMarkers[id].setPopupContent(`<b>${u.emoji || "🐺"} ${u.name || "Участник"}</b><br>${u.status || "В сети"}`);
+    } else {
+      const icon = L.divIcon({
+        className: "paw-marker",
+        html: `<div class="marker-shell" style="--glow:${u.color || "#ff62b0"}"><div class="marker-avatar">${u.emoji || "🐺"}</div><div class="marker-name">${u.name || "Участник"}</div></div>`,
+        iconSize: [58, 72],
+        iconAnchor: [29, 29]
+      });
+
+      liveMarkers[id] = L.marker([u.lat, u.lng], { icon })
+        .addTo(map)
+        .bindPopup(`<b>${u.emoji || "🐺"} ${u.name || "Участник"}</b><br>${u.status || "В сети"}`);
+    }
+
+    if (!liveTrails[id]) {
+      liveTrails[id] = L.polyline([], { color: u.color || "#ff62b0", weight: 3, opacity: 0.65 }).addTo(map);
+    }
+    const pts = liveTrails[id].getLatLngs();
+    const last = pts[pts.length - 1];
+    if (!last || last.lat !== u.lat || last.lng !== u.lng) {
+      pts.push([u.lat, u.lng]);
+      if (pts.length > 25) pts.shift();
+      liveTrails[id].setLatLngs(pts);
+    }
+  });
+});
+</script>
+</body>
+</html>
