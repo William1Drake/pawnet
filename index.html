@@ -265,11 +265,12 @@ onValue(ref(db, "liveUsers"), (snapshot) => {
   });
 });
 </script>
-  ("gpsBtn").addEventListener("click", () => {
+  document.getElementById("gpsBtn").addEventListener("click", () => {
   if (myLastCoords) {
     map.panTo(myLastCoords);
   }
 });
+
 
 </body>
 </html>
