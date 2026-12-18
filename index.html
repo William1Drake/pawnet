@@ -163,11 +163,7 @@ if (dist < 50) {
      syncMyStatus("Дома");
 }
 
-      updateGpsButton(true);
-      if (map && !myLastCoords._centeredOnce) {
-        myLastCoords._centeredOnce = true;
-        map.setView([lat, lng], 15);
-      }
+      
 
       set(ref(db, "liveUsers/" + myId), {
         name: myName,
