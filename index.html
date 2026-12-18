@@ -109,9 +109,19 @@ const app = initializeApp(firebaseConfig);
 const db = getDatabase(app);
 
 let myId = localStorage.getItem("pawnet_user_id");
-if (!myId) {
+if (!myId)  {
   myId = "paw_" + Math.random().toString(36).substring(2, 9);
   localStorage.setItem("pawnet_user_id", myId);
+} const homeLat = [55.889, 37.67531] 
+function getDistance(coords1, coords2) {
+  const R = 6371000;
+  const dLat = (coords2[0] - coords1[0]) * Math.PI / 180;
+  const dLon = (coords2[1] - coords1[1]) * Math.PI / 180;
+  const a = Math.sin(dLat/2) * Math.sin(dLat/2) +
+            Math.cos(coords1[0] * Math.PI / 180) * Math.cos(coords2[0] * Math.PI / 180) *
+            Math.sin(dLon/2) * Math.sin(dLon/2);
+  const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+  return R * c;
 }
 
 let watchId = null;
@@ -148,6 +158,10 @@ window.startLiveGPS = function () {
       const lng = pos.coords.longitude;
       myLastCoords = { lat, lng };
       const myName = document.getElementById("profileName")?.textContent || "My Paw";
+      const dist = getDistance(homeLat, [lat, lng]);
+if (dist < 50) {
+     syncMyStatus("Дома");
+}
 
       updateGpsButton(true);
       if (map && !myLastCoords._centeredOnce) {
