@@ -128,7 +128,7 @@ let watchId = null;
 const liveMarkers = {};
 const liveTrails = {};
 
- {function updateGPSButton(active) {
+ function updateGPSButton(active) 
   const btn = document.getElementById("gpsBtn");
   if (!btn) return;
   btn.textContent = active ? "Остановить GPS" : "Поделиться GPS";
