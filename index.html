@@ -135,11 +135,6 @@ const liveTrails = {};
   map.panTo(myLastCoords);
 }
 
-  const btn = document.getElementById("gpsBtn");
-  if (!btn) return;
-  btn.textContent = active ? "⏹ Остановить GPS" : "＋ Поделиться GPS";
-}
-
 window.syncMyStatus = function (statusText) {
   if (watchId !== null) {
     update(ref(db, "liveUsers/" + myId), { status: statusText, updatedAt: Date.now() }).catch(() => {});
